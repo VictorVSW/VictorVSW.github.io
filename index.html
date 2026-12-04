@@ -1,0 +1,194 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Research de ações</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Relatórios de equity research de Itaú, Berkshire Hathaway e Alphabet, com valuation, riscos e revisões.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,500;7..72,600;7..72,700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: research de ações lido por recrutadores de asset e research
+   IDEA a prancha de um relatório de banco de investimento: régua de preço, alvo, cenários
+   PICTURE no topo, o upside de cada papel em jul/2026 e na revisão de nov/2026; em cada relatório, uma régua de preço com faixa de cenários, preço e alvo
+   COLOUR branco, tinta #10131a, carmim #c1121f para o alvo, azul-prússia #0b4f8a para o preço; noite #0f1217
+   TYPE Literata nos títulos e no texto
+   LAYOUT laptop: título à esquerda e gráfico-resumo à direita; cada relatório com números à esquerda e régua larga; celular empilha */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#e8e9ec);--soft:light-dark(#5b6170,#a3a8b4);--line:light-dark(#dcdee3,#2a2f3a);--panel:light-dark(#f4f5f7,#171b23);--alvo:light-dark(#c1121f,#ff5a63);--preco:light-dark(#0b4f8a,#5aa6ec);--band:light-dark(#d9e6f2,#1d3247)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Literata,Georgia,serif;overflow-x:clip}
+a{color:var(--preco)}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1180px;margin:0 auto}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.05;letter-spacing:-.02em;margin:0 0 16px;font-weight:700}
+h2{font-size:clamp(28px,3.4vw,38px);line-height:1.1;letter-spacing:-.02em;margin:0;font-weight:700}
+h3{font-size:19px;margin:0 0 10px;font-weight:600}
+p{margin:0 0 12px}
+.lede{font-size:19px;color:var(--soft);max-width:34em}
+.top{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,5vw,72px);align-items:start;border-bottom:1px solid var(--ink)}
+.navs{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.navs a{border:1px solid var(--ink);color:var(--ink);text-decoration:none;padding:9px 16px;border-radius:4px;font-size:15px}
+.navs a:hover{background:var(--ink);color:var(--bg)}
+.sum h3{margin-bottom:4px}
+.sum .note{font-size:14px;color:var(--soft);margin:0 0 18px}
+.srow{display:grid;grid-template-columns:118px minmax(0,1fr);gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.srow b{font-weight:600;font-size:16px;line-height:1.25}
+.srow small{display:block;color:var(--soft);font-size:13px;font-weight:400}
+.axis{position:relative;height:44px}
+.axis .zero{position:absolute;top:0;bottom:0;width:1px;background:var(--ink)}
+.axis .seg{position:absolute;top:21px;height:2px;background:var(--line)}
+.dot{position:absolute;top:15px;width:14px;height:14px;border-radius:50%;transform:translateX(-50%)}
+.dot.o{border:2px solid var(--soft);background:var(--bg)}
+.dot.r{background:var(--alvo)}
+.lab{position:absolute;top:-2px;transform:translateX(-50%);font-size:13px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.scale{display:flex;justify-content:space-between;font-size:13px;color:var(--soft);padding-left:130px;margin-top:6px}
+.key{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;color:var(--soft);margin-top:12px}
+.key i{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:-1px;margin-right:6px}
+.rep{border-bottom:1px solid var(--line)}
+.head{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 16px;margin-bottom:20px}
+.tk{font-size:15px;color:var(--soft)}
+.rec{font-size:15px;font-weight:600;padding:3px 12px;border:1.5px solid currentColor;border-radius:99px}
+.grid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(20px,4vw,56px)}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.figs div{background:var(--bg);padding:12px 14px}
+.figs span{display:block;font-size:13px;color:var(--soft)}
+.figs strong{font-size:22px;font-weight:600;white-space:nowrap}
+.figs .wide{grid-column:1/-1}
+.dl{display:flex;flex-direction:column;gap:8px;margin-top:16px}
+.dl a{display:block;text-align:center;padding:12px;border-radius:4px;text-decoration:none;font-size:15px;font-weight:500}
+.dl .p{background:var(--ink);color:var(--bg)}
+.dl .x{border:1px solid var(--ink);color:var(--ink)}
+.dl .wait{font-size:13px;color:var(--soft);text-align:center}
+.ruler{background:var(--panel);border-radius:6px;padding:18px 18px 14px}
+.ruler h3{font-size:16px}
+.rrow{display:grid;grid-template-columns:72px minmax(0,1fr);align-items:center;border-top:1px solid var(--line)}
+.rlab{font-size:13px;color:var(--soft)}
+.track{position:relative;height:118px;margin:0 34px}
+.track .base{position:absolute;left:0;right:0;top:64px;height:1px;background:var(--soft)}
+.track .rng{position:absolute;top:52px;height:24px;background:var(--band);border-radius:3px}
+.mk{position:absolute;transform:translateX(-50%);text-align:center;font-size:13px;line-height:1.25;white-space:nowrap;font-variant-numeric:tabular-nums}
+.mk::after{content:"";position:absolute;left:50%;width:2px;transform:translateX(-50%)}
+.mk.up{bottom:68px}
+.mk.up::after{top:100%;height:12px}
+.mk.dn{top:80px}
+.mk.dn::after{bottom:100%;height:12px}
+.mk.p{color:var(--preco)}
+.mk.p::after{background:var(--preco)}
+.mk.a{color:var(--alvo);font-weight:600}
+.mk.a::after{background:var(--alvo)}
+.rngl{font-size:13px;color:var(--soft);margin:2px 0 0}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);margin-top:28px}
+ol,ul{margin:0;padding-left:22px}
+li{margin-bottom:9px}
+.rev{margin-top:28px;border-left:3px solid var(--alvo);padding:4px 0 4px 18px}
+.rev p{max-width:62em}
+.src{font-size:14px;color:var(--soft);margin-top:20px}
+.meth{font-size:15px;color:var(--soft);margin-top:14px}
+footer{font-size:14px;color:var(--soft)}
+@media(max-width:860px){.top,.grid,.cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.rrow{grid-template-columns:minmax(0,1fr)}.rlab{padding-top:8px}.track{margin:0 30px}.srow{grid-template-columns:86px minmax(0,1fr)}.scale{padding-left:98px}.mk{font-size:12px}.figs strong{font-size:19px}}
+</style></head><body>
+
+<section class="band"><div class="in top">
+  <div>
+    <h1>Três valuations, nenhuma compra aos preços de julho</h1>
+    <p class="lede">Relatórios de equity research sobre Itaú, Berkshire Hathaway e Alphabet, com modelo próprio, fontes de cada número e revisão após o 3T26.</p>
+    <nav class="navs" id="navs"></nav>
+  </div>
+  <div class="sum">
+    <h3>Variação do preço até o alvo de 12 meses</h3>
+    <p class="note">Relatório de jul/2026 e revisão de 13/11/2026.</p>
+    <div id="sum"></div>
+    <div class="scale"><span>−10%</span><span>0%</span><span>+10%</span></div>
+    <div class="key"><span><i style="border:2px solid var(--soft)"></i>Julho/2026</span><span><i style="background:var(--alvo)"></i>Revisão nov/2026</span></div>
+  </div>
+</div></section>
+
+<div id="reps"></div>
+
+<footer class="band"><div class="in">
+  <p>Material de caráter acadêmico, produzido para fins de estudo. Não constitui recomendação de investimento. Preços de 13/11/2026 conforme os modelos, a confirmar.</p>
+</div></footer>
+
+<script>
+{
+const R=[
+{id:"itau",nome:"Itaú Unibanco",tk:"ITUB4 · bancos, Brasil",rec:"Neutro",preco:44.30,alvo:44.00,up:-0.7,peso:"4%",
+ rng:[32.29,58.49],rngTxt:"Faixa: alvo do P/VP justificado nos cenários pessimista e otimista (R$ 32,29 a R$ 58,49).",
+ metodo:"P/VP justificado pelo ROE (peso 50%), P/L de 9,0x sobre LPA 2027E (30%) e desconto de dividendos (20%), ponderados nos cenários 25/50/25. Ke forward de 13,5%, ROE sustentável de 23% e g terminal de 5,5%.",
+ tese:["Melhor banco do país por rentabilidade: ROE de 24,8% no 1T26, contra 15–16% de Bradesco e Santander e 7,3% do Banco do Brasil.","O preço já paga isso. O P/VP de 2,33x embute Ke implícito de ~13,6%, quase igual ao Ke forward de 13,5% do caso-base.","Com ROE sustentável de 23% e g terminal de 5,5%, o P/VP justo é 2,19x e o alvo fica em R$ 44,00, em linha com o preço.","Retorno total esperado de ~7% em 12 meses, quase todo em dividendos, contra Selic de 14,25%. No horizonte de um ano, a renda fixa vence.","Vira compra perto de R$ 40 (P/VP ≤ 2,1x) ou com corte de Selic mais fundo que o precificado."],
+ riscos:[["Agenda regulatória","Open Finance reduz o custo de troca; Pix automático e parcelado avançam sobre cartões e rotativo, e serviços são ~25–30% da receita dos incumbentes."],["Drex","Pode desintermediar o depósito à vista que sustenta o funding barato."],["Dividendos tributados","Desde 2026, para pessoa física, o que reduz o yield líquido da tese de renda."],["Crédito no varejo","O custo de crédito acelerou na margem no 1T26."],["Quebra do caso-base","ROE abaixo de 22%, inadimplência acima de 2,3% por dois trimestres ou corte do payout."]],
+ rev:{alvo:43.36,preco:42.40,up:2.3,txt:"Neutro, peso de 4%, sem alteração. Retorno total esperado de ~9,2% (alvo mais yield de 6,9%) contra Selic de 13,75%. Nenhum gatilho de quebra acionado."},
+ fontes:"Releases 1T26 das instituições; múltiplos de pares de StatusInvest, GuruFocus e Yahoo Finance (jul/2026); Nubank, Form 6-K 1T26 (SEC).",
+ pdf:"itau.pdf",xlsx:"Modelo_ITUB4_Itau.xlsx"},
+{id:"berkshire",nome:"Berkshire Hathaway",tk:"BERK34 · holding, EUA",rec:"Manter",preco:126.46,alvo:136.20,up:7.7,peso:"8%",
+ rng:[109,154],rngTxt:"Faixa: alvo de 12 meses nos cenários pessimista e otimista (R$ 109 a R$ 154).",
+ metodo:"VPA projetado a 7,0% a.a. até jul/2027 multiplicado por P/VP de 1,45x. Soma das partes (R$ 127,21) e múltiplo sobre lucro operacional como validação; sem DCF, porque mais da metade do valor é caixa e ações a mercado.",
+ tese:["Posição de lastro, não de alfa: beta de 0,62 e US$ 397 bi em caixa, que tende a ser usado quando o resto da carteira sofre.","A operação está bem: lucro operacional de US$ 11,35 bi no 1T26 (+17,7% a/a sobre base fraca) e float de US$ 176,9 bi com subscrição lucrativa.","A soma das partes dá R$ 127,21 por BDR, 0,6% acima do preço. O mercado paga o que a empresa vale hoje.","O upside vem do crescimento patrimonial: VPA projetado de US$ 366,92 vezes 1,45x. Não há re-rating na conta.","A gestão de Greg Abel começou ativa (~US$ 26,3 bi anunciados em seis meses), e as recompras residuais mostram que ela também não vê o papel barato."],
+ riscos:[["Tratamento do float","O valor não deduz o float como dívida. Deduzindo metade, cai para R$ 116,71; deduzindo tudo, R$ 106,21."],["Subscrição","Combined ratio acima de 100 por dois trimestres derruba a premissa do float."],["Caixa parado","Caixa acima de ~US$ 450 bi sem aquisições relevantes."],["BNSF","Margem operacional abaixo de 33%."]],
+ rev:{alvo:158.68,preco:167.48,up:-5.3,txt:"Manter, com o peso-alvo de 8% em reavaliação. O alvo subiu com o VPA (+6,1%) e o câmbio (+10,7%), mas o preço subiu 32% desde julho e ficou acima do alvo e da soma das partes (R$ 140,68)."},
+ fontes:"Earnings releases FY2025 (28/02/2026) e 1T26 (02/05/2026) e 10-Q 1T26, em berkshirehathaway.com e SEC.",
+ pdf:"berkshire.pdf",xlsx:"Modelo_BERK34_Berkshire.xlsx"},
+{id:"alphabet",nome:"Alphabet",tk:"GOGL34 · tecnologia, EUA",rec:"Manter",preco:153.60,alvo:147.62,up:-3.9,peso:"6%, antes 7%",
+ rng:[124.91,164.65],rngTxt:"Faixa: alvo por P/L nos cenários de 22x e 29x (R$ 124,91 a R$ 164,65). DCF base (R$ 68,22) e soma das partes (R$ 116,02) ficam abaixo dela.",
+ metodo:"P/L de 26x sobre LPA 2027E limpo de US$ 13,31. DCF (WACC de 10,1%) e soma das partes como teste de estresse: o capex de US$ 175–185 bi em 2026 deixa o FCFF negativo no ano.",
+ tese:["A posição entrou a R$ 132,40 como a big tech mais barata do grupo. Com a ação a R$ 153,60 (+16%), esse desconto fechou.","A operação melhorou: Services +16% a/a, Cloud +63% com backlog acima de US$ 460 bi e margem operacional de ~32%.","Pelo P/L de 26x sobre o LPA 2027E, que expurga um ganho não operacional de US$ 36,9 bi do 1T26, o alvo é R$ 147,62.","DCF e soma das partes ficam abaixo do preço. Para o DCF fechar no preço, seria preciso g perpétuo de ~8,1% ou WACC de ~6,7%.","Manter sem adicionar e reduzir o peso de 7% para 6%. Recuo para R$ 115–131 justificaria voltar a 7–8%."],
+ riscos:[["Search","Receita de busca crescendo abaixo de ~8% a/a de forma consistente."],["Margem","Margem operacional abaixo de ~28%."],["Antitruste","Decisão com desinvestimento estrutural."],["Supercapex de IA","Uma reprecificação do setor atingiria a Alphabet junto com os pares."]],
+ rev:{alvo:150.89,preco:139.70,up:8.0,txt:"Manter, peso de 6%, sem alteração. O câmbio (+10,8%) compensou o LPA 2027E menor (−7,7%). Cloud cresceu 103% a/a no 3T26; DCF e soma das partes ainda serão reprojetados."},
+ fontes:"10-K FY2025, 10-Q e release do 1T26 (SEC e abc.xyz/investor); rodada da Waymo, CNBC (fev/2026); múltiplos de pares, Wisesheets e Macrotrends (jul/2026).",
+ pdf:"alphabet.pdf",xlsx:"Modelo_GOGL34_Alphabet.xlsx"}
+];
+const SHOW_XLSX=true;
+const brl=v=>"R$ "+v.toFixed(2).replace(".",",");
+const pct=v=>(v>0?"+":v<0?"−":"")+Math.abs(v).toFixed(1).replace(".",",")+"%";
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+document.getElementById("navs").innerHTML=R.map(r=>`<a href="#${r.id}">${esc(r.nome)}</a>`).join("");
+
+const X=v=>50+v*5; // -10%..+10% => 0..100
+document.getElementById("sum").innerHTML=R.map(r=>{
+  const a=X(r.up),b=X(r.rev.up),lo=Math.min(a,b),hi=Math.max(a,b);
+  return `<div class="srow"><b>${esc(r.nome)}<small>${esc(r.rec)}</small></b>
+  <div class="axis"><div class="zero" style="left:50%"></div><div class="seg" style="left:${lo}%;width:${hi-lo}%"></div>
+  <div class="dot o" style="left:${a}%"></div><div class="dot r" style="left:${b}%"></div>
+  <span class="lab" style="left:${b}%;color:var(--alvo)">${pct(r.rev.up)}</span></div></div>`}).join("");
+
+const ruler=r=>{
+  const vals=[r.rng[0],r.rng[1],r.preco,r.alvo,r.rev.alvo,r.rev.preco];
+  const mn=Math.min(...vals),mx=Math.max(...vals),pad=(mx-mn)*.1,lo=mn-pad,hi=mx+pad;
+  const P=v=>(v-lo)/(hi-lo)*100;
+  const m=(v,cls,t)=>`<div class="mk ${cls}" style="left:${P(v).toFixed(2)}%">${t}<br>${brl(v)}</div>`;
+  const row=(lab,pr,al,band)=>`<div class="rrow"><span class="rlab">${lab}</span><div class="track"><div class="base"></div>
+  ${band?`<div class="rng" style="left:${P(r.rng[0]).toFixed(2)}%;width:${(P(r.rng[1])-P(r.rng[0])).toFixed(2)}%"></div>`:``}
+  ${m(pr,"p up","Preço")}${m(al,"a dn","Alvo")}</div></div>`;
+  return `<div class="ruler"><h3>Preço e preço-alvo, em R$ por ação</h3>
+  ${row("Jul/2026",r.preco,r.alvo,true)}${row("Nov/2026",r.rev.preco,r.rev.alvo,false)}
+  <p class="rngl">${esc(r.rngTxt)}</p></div>`;
+};
+
+document.getElementById("reps").innerHTML=R.map(r=>`
+<section class="band rep" id="${r.id}"><div class="in">
+  <div class="head"><h2>${esc(r.nome)}</h2><span class="tk">${esc(r.tk)} · julho/2026</span><span class="rec">${esc(r.rec)}</span></div>
+  <div class="grid">
+    <div>
+      <div class="figs">
+        <div><span>Preço-alvo, jul/2027</span><strong style="color:var(--alvo)">${brl(r.alvo)}</strong></div>
+        <div><span>Preço em jul/2026</span><strong>${brl(r.preco)}</strong></div>
+        <div><span>Até o alvo</span><strong>${pct(r.up)}</strong></div>
+        <div><span>Peso-alvo</span><strong style="font-size:18px;white-space:normal">${esc(r.peso)}</strong></div>
+      </div>
+      <div class="dl"><a class="p" href="arquivos/${r.pdf}" target="_blank" rel="noopener">Abrir relatório em PDF</a>
+      ${SHOW_XLSX?`<a class="x" href="arquivos/${r.xlsx}" download>Baixar modelo em Excel</a>`:``}</div>
+    </div>
+    <div>${ruler(r)}<p class="meth">${esc(r.metodo)}</p></div>
+  </div>
+  <div class="cols">
+    <div><h3>Tese em cinco linhas</h3><ol>${r.tese.map(t=>`<li>${esc(t)}</li>`).join("")}</ol></div>
+    <div><h3>Principais riscos</h3><ul>${r.riscos.map(([a,b])=>`<li><strong>${esc(a)}.</strong> ${esc(b)}</li>`).join("")}</ul></div>
+  </div>
+  <div class="rev"><h3>Revisão de 13/11/2026: alvo de ${brl(r.rev.alvo)}, preço de ${brl(r.rev.preco)}, ${pct(r.rev.up)}</h3><p>${esc(r.rev.txt)}</p></div>
+  <p class="src">Fontes: ${esc(r.fontes)}</p>
+</div></section>`).join("");
+}
+</script>
+</body></html>
