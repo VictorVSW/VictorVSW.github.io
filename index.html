@@ -1,7 +1,7 @@
 <!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Research de ações</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Relatórios de equity research de Itaú, Berkshire Hathaway e Alphabet, com valuation, riscos e revisões.">
+<meta name="description" content="Relatórios de equity research de Vale, Itaú, Berkshire Hathaway e Alphabet, com valuation, riscos e revisões.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,500;7..72,600;7..72,700&display=swap" rel="stylesheet">
@@ -91,28 +91,37 @@ footer{font-size:14px;color:var(--soft)}
 
 <section class="band"><div class="in top">
   <div>
-    <h1>Três valuations, nenhuma compra aos preços de julho</h1>
-    <p class="lede">Relatórios de equity research sobre Itaú, Berkshire Hathaway e Alphabet, com modelo próprio, fontes de cada número e revisão após o 3T26.</p>
+    <h1>Quatro valuations e nenhuma compra</h1>
+    <p class="lede">Relatórios de equity research sobre Vale, Itaú, Berkshire Hathaway e Alphabet, com modelo próprio e fonte de cada número. A Vale (dez/2026) é a primeira recomendação de venda.</p>
     <nav class="navs" id="navs"></nav>
   </div>
   <div class="sum">
     <h3>Variação do preço até o alvo de 12 meses</h3>
-    <p class="note">Relatório de jul/2026 e revisão de 13/11/2026.</p>
+    <p class="note">Relatórios de jul/2026 com revisão de 13/11/2026; Vale em 04/12/2026.</p>
     <div id="sum"></div>
-    <div class="scale"><span>−10%</span><span>0%</span><span>+10%</span></div>
-    <div class="key"><span><i style="border:2px solid var(--soft)"></i>Julho/2026</span><span><i style="background:var(--alvo)"></i>Revisão nov/2026</span></div>
+    <div class="scale"><span>−30%</span><span>−20%</span><span>−10%</span><span>0%</span><span>+10%</span></div>
+    <div class="key"><span><i style="border:2px solid var(--soft)"></i>Julho/2026</span><span><i style="background:var(--alvo)"></i>Posição atual (nov ou dez/2026)</span></div>
   </div>
 </div></section>
 
 <div id="reps"></div>
 
 <footer class="band"><div class="in">
-  <p>Material de caráter acadêmico, produzido para fins de estudo. Não constitui recomendação de investimento. Preços de 13/11/2026 conforme os modelos, a confirmar.</p>
+  <p>Material educacional, elaborado por estudante sem certificação CNPI. Não constitui recomendação de investimento nos termos da Resolução CVM 20/2021. Preços de 13/11/2026 (Itaú, Berkshire, Alphabet) e de 03/12/2026 (Vale) conforme os modelos.</p>
 </div></footer>
 
 <script>
 {
 const R=[
+{id:"vale",nome:"Vale",tk:"VALE3 · mineração, Brasil",data:"dezembro/2026",rec:"Venda",preco:58.42,alvo:42.36,up:-27.5,peso:"0%",
+ precoLbl:"Preço em 03/12/2026",alvoLbl:"Preço-alvo, dez/2027",
+ rng:[7.84,76.87],rngTxt:"Faixa: alvo com minério 61% Fe de longo prazo a US$ 76 e a US$ 92 (R$ 7,84 a R$ 76,87). O pessimista não corta capex e funciona como piso teórico.",
+ metodo:"DCF de FCFF em dólar (peso 70%; WACC de 9,6%, g de 2%) e EV/EBITDA 2027E de 4,1x (30%), a média de dois anos. Deck: minério 61% Fe a US$ 88 em 2027 e US$ 84 no longo prazo (real), cobre a US$ 12.300/t, câmbio de R$ 5,675.",
+ tese:["A R$ 58,42, o preço embute minério 61% Fe de ~US$ 87/t por todo o horizonte, perto do spot. Não sobra margem para queda.","Com 61% Fe a US$ 88 em 2027 e cobre a US$ 12.300, o EBITDA 2027E fica em US$ 11,1 bi, 22% abaixo do consenso aproximado de US$ 14,1 bi.","O Vale Day (01/12/2026) cortou volume: 325–340 Mt em 2027 e 340–360 Mt a partir de 2030, contra ~360 Mt antes.","DCF e EV/EBITDA dão R$ 42,36. Cada US$ 1/t no minério de longo prazo vale R$ 5,00 por ação, e a mediana do mercado (R$ 78,20) exige ~US$ 92.","Retorno total de −22,7% contra Selic esperada de 13% em 2027. Volta a neutro com 61% Fe sustentado acima de US$ 92 ou ação abaixo de R$ 45."],
+ riscos:[["Minério","Estímulo na China ou atraso de Simandou: cada US$ 1/t move o alvo em R$ 5,00."],["Câmbio","A R$ 6,00/US$ o alvo sobe para R$ 48,93."],["Cobre","Volta a US$ 14.500/t (média de out/2026 foi US$ 14.532) soma ~US$ 870 mi ao EBITDA 2027E."],["Custo","C1 abaixo de US$ 22/t, piso do guidance 2027, por dois trimestres."],["Recompra","Programa em aberto sustenta o preço no curto prazo."]],
+ rev:null,
+ fontes:"Release e apresentação 3T26 e Vale Day (01/12/2026), em vale.com; Focus (BCB, 30/11/2026) e Copom (04/11/2026); câmbio, Treasury e minério na Trading Economics; LME na westmetall; consenso via Genial e Eleven.",
+ pdf:"vale.pdf",xlsx:"Modelo_VALE3_Vale.xlsx"},
 {id:"itau",nome:"Itaú Unibanco",tk:"ITUB4 · bancos, Brasil",rec:"Neutro",preco:44.30,alvo:44.00,up:-0.7,peso:"4%",
  rng:[32.29,58.49],rngTxt:"Faixa: alvo do P/VP justificado nos cenários pessimista e otimista (R$ 32,29 a R$ 58,49).",
  metodo:"P/VP justificado pelo ROE (peso 50%), P/L de 9,0x sobre LPA 2027E (30%) e desconto de dividendos (20%), ponderados nos cenários 25/50/25. Ke forward de 13,5%, ROE sustentável de 23% e g terminal de 5,5%.",
@@ -139,22 +148,23 @@ const R=[
  pdf:"alphabet.pdf",xlsx:"Modelo_GOGL34_Alphabet.xlsx"}
 ];
 const SHOW_XLSX=true;
+R.forEach(r=>{r.data=r.data||"julho/2026";r.precoLbl=r.precoLbl||"Preço em jul/2026";r.alvoLbl=r.alvoLbl||"Preço-alvo, jul/2027";});
 const brl=v=>"R$ "+v.toFixed(2).replace(".",",");
 const pct=v=>(v>0?"+":v<0?"−":"")+Math.abs(v).toFixed(1).replace(".",",")+"%";
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
 document.getElementById("navs").innerHTML=R.map(r=>`<a href="#${r.id}">${esc(r.nome)}</a>`).join("");
 
-const X=v=>50+v*5; // -10%..+10% => 0..100
+const X=v=>(v+30)*2.5; // -30%..+10% => 0..100
 document.getElementById("sum").innerHTML=R.map(r=>{
-  const a=X(r.up),b=X(r.rev.up),lo=Math.min(a,b),hi=Math.max(a,b);
+  const cur=r.rev?r.rev.up:r.up,a=X(r.up),b=X(cur),lo=Math.min(a,b),hi=Math.max(a,b);
   return `<div class="srow"><b>${esc(r.nome)}<small>${esc(r.rec)}</small></b>
-  <div class="axis"><div class="zero" style="left:50%"></div><div class="seg" style="left:${lo}%;width:${hi-lo}%"></div>
-  <div class="dot o" style="left:${a}%"></div><div class="dot r" style="left:${b}%"></div>
-  <span class="lab" style="left:${b}%;color:var(--alvo)">${pct(r.rev.up)}</span></div></div>`}).join("");
+  <div class="axis"><div class="zero" style="left:${X(0)}%"></div><div class="seg" style="left:${lo}%;width:${hi-lo}%"></div>
+  ${r.rev?`<div class="dot o" style="left:${a}%"></div>`:``}<div class="dot r" style="left:${b}%"></div>
+  <span class="lab" style="left:${b}%;color:var(--alvo)">${pct(cur)}</span></div></div>`}).join("");
 
 const ruler=r=>{
-  const vals=[r.rng[0],r.rng[1],r.preco,r.alvo,r.rev.alvo,r.rev.preco];
+  const vals=[r.rng[0],r.rng[1],r.preco,r.alvo].concat(r.rev?[r.rev.alvo,r.rev.preco]:[]);
   const mn=Math.min(...vals),mx=Math.max(...vals),pad=(mx-mn)*.1,lo=mn-pad,hi=mx+pad;
   const P=v=>(v-lo)/(hi-lo)*100;
   const m=(v,cls,t)=>`<div class="mk ${cls}" style="left:${P(v).toFixed(2)}%">${t}<br>${brl(v)}</div>`;
@@ -162,18 +172,18 @@ const ruler=r=>{
   ${band?`<div class="rng" style="left:${P(r.rng[0]).toFixed(2)}%;width:${(P(r.rng[1])-P(r.rng[0])).toFixed(2)}%"></div>`:``}
   ${m(pr,"p up","Preço")}${m(al,"a dn","Alvo")}</div></div>`;
   return `<div class="ruler"><h3>Preço e preço-alvo, em R$ por ação</h3>
-  ${row("Jul/2026",r.preco,r.alvo,true)}${row("Nov/2026",r.rev.preco,r.rev.alvo,false)}
+  ${r.rev?row("Jul/2026",r.preco,r.alvo,true)+row("Nov/2026",r.rev.preco,r.rev.alvo,false):row(r.data.replace("dezembro","Dez"),r.preco,r.alvo,true)}
   <p class="rngl">${esc(r.rngTxt)}</p></div>`;
 };
 
 document.getElementById("reps").innerHTML=R.map(r=>`
 <section class="band rep" id="${r.id}"><div class="in">
-  <div class="head"><h2>${esc(r.nome)}</h2><span class="tk">${esc(r.tk)} · julho/2026</span><span class="rec">${esc(r.rec)}</span></div>
+  <div class="head"><h2>${esc(r.nome)}</h2><span class="tk">${esc(r.tk)} · ${esc(r.data)}</span><span class="rec">${esc(r.rec)}</span></div>
   <div class="grid">
     <div>
       <div class="figs">
-        <div><span>Preço-alvo, jul/2027</span><strong style="color:var(--alvo)">${brl(r.alvo)}</strong></div>
-        <div><span>Preço em jul/2026</span><strong>${brl(r.preco)}</strong></div>
+        <div><span>${esc(r.alvoLbl)}</span><strong style="color:var(--alvo)">${brl(r.alvo)}</strong></div>
+        <div><span>${esc(r.precoLbl)}</span><strong>${brl(r.preco)}</strong></div>
         <div><span>Até o alvo</span><strong>${pct(r.up)}</strong></div>
         <div><span>Peso-alvo</span><strong style="font-size:18px;white-space:normal">${esc(r.peso)}</strong></div>
       </div>
@@ -186,7 +196,7 @@ document.getElementById("reps").innerHTML=R.map(r=>`
     <div><h3>Tese em cinco linhas</h3><ol>${r.tese.map(t=>`<li>${esc(t)}</li>`).join("")}</ol></div>
     <div><h3>Principais riscos</h3><ul>${r.riscos.map(([a,b])=>`<li><strong>${esc(a)}.</strong> ${esc(b)}</li>`).join("")}</ul></div>
   </div>
-  <div class="rev"><h3>Revisão de 13/11/2026: alvo de ${brl(r.rev.alvo)}, preço de ${brl(r.rev.preco)}, ${pct(r.rev.up)}</h3><p>${esc(r.rev.txt)}</p></div>
+  ${r.rev?`<div class="rev"><h3>Revisão de 13/11/2026: alvo de ${brl(r.rev.alvo)}, preço de ${brl(r.rev.preco)}, ${pct(r.rev.up)}</h3><p>${esc(r.rev.txt)}</p></div>`:``}
   <p class="src">Fontes: ${esc(r.fontes)}</p>
 </div></section>`).join("");
 }
