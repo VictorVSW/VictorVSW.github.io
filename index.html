@@ -40,6 +40,7 @@ p{margin:0 0 12px}
 .dot{position:absolute;top:15px;width:14px;height:14px;border-radius:50%;transform:translateX(-50%)}
 .dot.o{border:2px solid var(--soft);background:var(--bg)}
 .dot.r{background:var(--alvo)}
+.dot.r.in{width:8px;height:8px;top:18px}
 .lab{position:absolute;top:-2px;transform:translateX(-50%);font-size:13px;white-space:nowrap;font-variant-numeric:tabular-nums}
 .scale{display:flex;justify-content:space-between;font-size:13px;color:var(--soft);padding-left:130px;margin-top:6px}
 .key{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;color:var(--soft);margin-top:12px}
@@ -99,10 +100,10 @@ footer{font-size:14px;color:var(--soft)}
   </div>
   <div class="sum">
     <h3>Variação do preço até o alvo de 12 meses</h3>
-    <p class="note">Relatórios de jul/2026 com revisão de 13/11/2026; Vale em 04/12/2026.</p>
+    <p class="note">Relatórios de jul/2026 com revisão de 13/11/2026. A Vale foi publicada em 04/12/2026 e ainda não tem revisão: as duas marcas coincidem.</p>
     <div id="sum"></div>
     <div class="scale"><span>−30%</span><span>−20%</span><span>−10%</span><span>0%</span><span>+10%</span></div>
-    <div class="key"><span><i style="border:2px solid var(--soft)"></i>Julho/2026</span><span><i style="background:var(--alvo)"></i>Posição atual (nov ou dez/2026)</span></div>
+    <div class="key"><span><i style="border:2px solid var(--soft)"></i>Relatório original (jul/2026; Vale: dez/2026)</span><span><i style="background:var(--alvo)"></i>Posição atual (revisão de nov/2026 ou relatório de dez/2026)</span></div>
   </div>
 </div></section>
 
@@ -209,7 +210,7 @@ document.getElementById("sum").innerHTML=R.map(r=>{
   const cur=r.rev?r.rev.up:r.up,a=X(r.up),b=X(cur),lo=Math.min(a,b),hi=Math.max(a,b);
   return `<div class="srow"><b>${esc(r.nome)}<small>${esc(r.rec)}</small></b>
   <div class="axis"><div class="zero" style="left:${X(0)}%"></div><div class="seg" style="left:${lo}%;width:${hi-lo}%"></div>
-  ${r.rev?`<div class="dot o" style="left:${a}%"></div>`:``}<div class="dot r" style="left:${b}%"></div>
+  <div class="dot o" style="left:${a}%"></div><div class="dot r${r.rev?``:` in`}" style="left:${b}%"></div>
   <span class="lab" style="left:${b}%;color:var(--alvo)">${pct(cur)}</span></div></div>`}).join("");
 
 const ruler=r=>{
