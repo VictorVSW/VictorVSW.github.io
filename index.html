@@ -1,7 +1,7 @@
 <!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Research de ações</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Relatórios de equity research de Vale, Itaú, Berkshire Hathaway e Alphabet, com valuation, riscos e revisões.">
+<meta name="description" content="Relatórios de equity research de Vale, Itaú, Berkshire Hathaway e Alphabet e análise de crédito da debênture RENTH7, da Localiza.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,500;7..72,600;7..72,700&display=swap" rel="stylesheet">
@@ -84,6 +84,8 @@ li{margin-bottom:9px}
 .rev p{max-width:62em}
 .src{font-size:14px;color:var(--soft);margin-top:20px}
 .meth{font-size:15px;color:var(--soft);margin-top:14px}
+.cred .mk.p{color:var(--preco)}
+.cred h2 small{font-size:15px;font-weight:400;color:var(--soft);letter-spacing:0}
 footer{font-size:14px;color:var(--soft)}
 @media(max-width:860px){.top,.grid,.cols{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:520px){.rrow{grid-template-columns:minmax(0,1fr)}.rlab{padding-top:8px}.track{margin:0 30px}.srow{grid-template-columns:86px minmax(0,1fr)}.scale{padding-left:98px}.mk{font-size:12px}.figs strong{font-size:19px}}
@@ -92,7 +94,7 @@ footer{font-size:14px;color:var(--soft)}
 <section class="band"><div class="in top">
   <div>
     <h1>Quatro valuations e nenhuma compra</h1>
-    <p class="lede">Relatórios de equity research sobre Vale, Itaú, Berkshire Hathaway e Alphabet, com modelo próprio e fonte de cada número. A Vale (dez/2026) é a primeira recomendação de venda.</p>
+    <p class="lede">Relatórios de equity research sobre Vale, Itaú, Berkshire Hathaway e Alphabet, com modelo próprio e fonte de cada número. A Vale (dez/2026) é a primeira recomendação de venda. Em crédito, a debênture RENTH7, da Localiza (dez/2026).</p>
     <nav class="navs" id="navs"></nav>
   </div>
   <div class="sum">
@@ -106,8 +108,55 @@ footer{font-size:14px;color:var(--soft)}
 
 <div id="reps"></div>
 
+<section class="band rep cred" id="localiza"><div class="in">
+  <div class="head"><h2>Localiza <small>análise de crédito</small></h2><span class="tk">Debênture RENTH7 · locação de veículos, Brasil · dezembro/2026</span><span class="rec">Manter</span></div>
+  <div class="grid">
+    <div>
+      <div class="figs">
+        <div><span>Taxa de mercado, 03/12/2026</span><strong style="color:var(--preco)">DI + 1,36%</strong></div>
+        <div><span>Spread justo (nosso)</span><strong style="color:var(--alvo)">DI + 1,40–1,55%</strong></div>
+        <div><span>Duration</span><strong>3,9 anos</strong></div>
+        <div><span>Rating</span><strong style="font-size:18px">AAA(bra) Fitch</strong></div>
+        <div class="wide"><span>Emissão</span><strong style="font-size:16px;white-space:normal;font-weight:500">47ª emissão, R$ 1,8 bi, DI + 1,25%, vencimento 23/06/2033, fiança da Localiza Fleet</strong></div>
+      </div>
+      <div class="dl"><a class="p" href="arquivos/localiza-renth7.pdf" target="_blank" rel="noopener">Abrir relatório em PDF</a>
+      <a class="x" href="arquivos/Modelo_RENTH7_Localiza.xlsx" download>Baixar modelo em Excel</a></div>
+    </div>
+    <div>
+      <div class="ruler"><h3>Spread sobre o DI, em % ao ano, duration próxima de 4 anos</h3>
+        <div class="rrow"><span class="rlab">Dez/2026</span><div class="track"><div class="base"></div>
+          <div class="rng" style="left:17%;width:6.67%"></div>
+          <div class="rng" style="left:46.67%;width:5%;background:var(--alvo);opacity:.35"></div>
+          <div class="mk dn" style="left:20.33%">AAA defensivo<br>0,51–0,71%</div>
+          <div class="mk p up" style="left:45.33%">RENTH7<br>1,36%</div>
+          <div class="mk a dn" style="left:51.67%">Entrada<br>1,55%</div>
+          <div class="mk up" style="left:72%;color:var(--soft)">Movida<br>1,72–2,61%</div>
+        </div></div>
+        <p class="rngl">Escala de 0% a 3%. Faixa azul: Sabesp e Raia Drogasil (AAA). Faixa vermelha: spread justo de 1,40% a 1,55%. Movida tem duration menor (0,2 a 1,5 ano); a Vamos negocia entre 3,66% e 4,62%. Fonte: ANBIMA Data.</p>
+      </div>
+      <p class="meth">Análise de crédito com escritura, releases 2021–3T26 e taxas indicativas da ANBIMA. Alavancagem medida também pelo EBITDA-A (EBITDA menos depreciação de carros), curva de crédito contra pares e emissores AAA de outros setores, e três cenários para 2027 com teste dos covenants.</p>
+    </div>
+  </div>
+  <div class="cols">
+    <div><h3>Tese em cinco linhas</h3><ol>
+      <li>Risco de calote baixo: caixa de R$ 11,4 bi cobre 2,3 vezes a dívida de curto prazo, e a dívida líquida equivale a 0,57x o valor da frota.</li>
+      <li>Pelo EBITDA-A, a alavancagem foi de 3,7x em 2025 e a cobertura de juros de 1,8x: um AAA bem menos folgado do que os 2,3x de dívida líquida/EBITDA sugerem.</li>
+      <li>Os covenants (DL/EBITDA até 4,0x e EBITDA/despesa financeira de pelo menos 1,5x) usam EBITDA e não reagem à depreciação; não rompem nem no estresse severo.</li>
+      <li>Seminovos caíram 1,0% a 1,4% ao mês em out–nov/2026, contra 0,3% a 0,5% no normal. A ação caiu 9,4% em 01/12; o spread da debênture abriu só 11 pb desde junho.</li>
+      <li>DI + 1,36% fica abaixo do spread justo e da RENTQ8 (mesmos termos, DI + 1,40%). Manter; comprar só a partir de DI + 1,55%.</li>
+    </ol></div>
+    <div><h3>Principais riscos</h3><ul>
+      <li><strong>Seminovos.</strong> Cada ponto de queda além do normal custa cerca de R$ 590 mi em valor de frota; um ano a 1,3% ao mês consome perto de R$ 6 bi.</li>
+      <li><strong>Juros.</strong> 25% da dívida líquida está no CDI; cada ponto de Selic custa cerca de R$ 83 mi por ano nessa parte.</li>
+      <li><strong>Spread.</strong> Abertura para DI + 2,00% leva o retorno em 12 meses a CDI − 0,26%.</li>
+      <li><strong>Rating.</strong> No cenário severo (prejuízo antes de IR de R$ 4 bi), rebaixamento de um degrau é provável.</li>
+    </ul></div>
+  </div>
+  <p class="src">Fontes: escritura da 47ª emissão e releases 4T22 a 3T26 (ri.localiza.com); ANBIMA Data (03/12/2026); Fitch e Moody's Local; InfoMoney (02/12/2026); Copom (04/11/2026). A conferir: a parcela da dívida com garantia real (não aparece nos releases nem no texto extraível do Formulário de Referência 2026) e o Investor Day de 14/12/2026, citado só pela imprensa e ausente do calendário e dos comunicados da Localiza até 04/12/2026.</p>
+</div></section>
+
 <footer class="band"><div class="in">
-  <p>Material educacional, elaborado por estudante sem certificação CNPI. Não constitui recomendação de investimento nos termos da Resolução CVM 20/2021. Preços de 13/11/2026 (Itaú, Berkshire, Alphabet) e de 03/12/2026 (Vale) conforme os modelos.</p>
+  <p>Material educacional, elaborado por estudante sem certificação CNPI. Não constitui recomendação de investimento nos termos da Resolução CVM 20/2021. Preços de 13/11/2026 (Itaú, Berkshire, Alphabet) e de 03/12/2026 (Vale) conforme os modelos. Taxas de debêntures: ANBIMA Data, 03/12/2026.</p>
 </div></footer>
 
 <script>
@@ -153,7 +202,7 @@ const brl=v=>"R$ "+v.toFixed(2).replace(".",",");
 const pct=v=>(v>0?"+":v<0?"−":"")+Math.abs(v).toFixed(1).replace(".",",")+"%";
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
-document.getElementById("navs").innerHTML=R.map(r=>`<a href="#${r.id}">${esc(r.nome)}</a>`).join("");
+document.getElementById("navs").innerHTML=R.map(r=>`<a href="#${r.id}">${esc(r.nome)}</a>`).join("")+`<a href="#localiza">Localiza (crédito)</a>`;
 
 const X=v=>(v+30)*2.5; // -30%..+10% => 0..100
 document.getElementById("sum").innerHTML=R.map(r=>{
