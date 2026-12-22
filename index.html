@@ -9,10 +9,10 @@
 /* VOICE work: research de ações lido por recrutadores de asset e research
    IDEA a prancha de um relatório de banco de investimento: régua de preço, alvo, cenários
    PICTURE no topo, o upside de cada papel em jul/2026 e na revisão de nov/2026; em cada relatório, uma régua de preço com faixa de cenários, preço e alvo
-   COLOUR branco, tinta #10131a, carmim #c1121f para o alvo, azul-prússia #0b4f8a para o preço; noite #0f1217
+   COLOUR branco, tinta #10131a, carmim #c1121f para o alvo, azul-prússia #0b4f8a para o preço, verde #17693c só para o acesso ao Excel; noite #0f1217
    TYPE Literata nos títulos e no texto
    LAYOUT laptop: título à esquerda e gráfico-resumo à direita; cada relatório com números à esquerda e régua larga; celular empilha */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#e8e9ec);--soft:light-dark(#5b6170,#a3a8b4);--line:light-dark(#dcdee3,#2a2f3a);--panel:light-dark(#f4f5f7,#171b23);--alvo:light-dark(#c1121f,#ff5a63);--preco:light-dark(#0b4f8a,#5aa6ec);--band:light-dark(#d9e6f2,#1d3247)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#e8e9ec);--soft:light-dark(#5b6170,#a3a8b4);--line:light-dark(#dcdee3,#2a2f3a);--panel:light-dark(#f4f5f7,#171b23);--alvo:light-dark(#c1121f,#ff5a63);--preco:light-dark(#0b4f8a,#5aa6ec);--band:light-dark(#d9e6f2,#1d3247);--xl:light-dark(#17693c,#6cc490)}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -25,7 +25,7 @@ h2{font-size:clamp(28px,3.4vw,38px);line-height:1.1;letter-spacing:-.02em;margin
 h3{font-size:19px;margin:0 0 10px;font-weight:600}
 p{margin:0 0 12px}
 .lede{font-size:19px;color:var(--soft);max-width:34em}
-.top{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,5vw,72px);align-items:start;border-bottom:1px solid var(--ink)}
+.top{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,5vw,72px);align-items:start;border-bottom:1px solid var(--ink);padding-bottom:24px}
 .navs{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
 .navs a{border:1px solid var(--ink);color:var(--ink);text-decoration:none;padding:9px 16px;border-radius:4px;font-size:15px}
 .navs a:hover{background:var(--ink);color:var(--bg)}
@@ -55,10 +55,42 @@ p{margin:0 0 12px}
 .figs strong{font-size:22px;font-weight:600;white-space:nowrap}
 .figs .wide{grid-column:1/-1}
 .dl{display:flex;flex-direction:column;gap:8px;margin-top:16px}
-.dl a{display:block;text-align:center;padding:12px;border-radius:4px;text-decoration:none;font-size:15px;font-weight:500}
-.dl .p{background:var(--ink);color:var(--bg)}
-.dl .x{border:1px solid var(--ink);color:var(--ink)}
-.dl .wait{font-size:13px;color:var(--soft);text-align:center}
+.dl a{display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:4px;text-decoration:none;font-size:16px;font-weight:600;line-height:1.3}
+.dl small{display:block;font-size:13px;font-weight:400}
+.dl svg,.idx svg{flex:none;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6}
+.dl .x{background:var(--xl);color:var(--bg);border:1.5px solid var(--xl)}
+.dl .p{border:1.5px solid var(--ink);color:var(--ink)}
+.dl .x:hover,.dl .p:hover{text-decoration:underline;text-underline-offset:3px}
+.dl .d{padding:4px 14px;font-size:14px;font-weight:400;color:var(--xl);text-decoration:underline;text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--preco);outline-offset:2px}
+.idx{border-bottom:1px solid var(--line)}
+.idx h2{font-size:clamp(24px,2.6vw,30px);margin-bottom:18px}
+.irow{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,5fr) auto;gap:8px 28px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+.irow b{font-size:18px;font-weight:600;line-height:1.25}
+.irow b a{color:var(--ink);text-underline-offset:3px;text-decoration-thickness:1px}
+.irow small{display:block;font-size:14px;font-weight:400;color:var(--soft)}
+.irow p{margin:0;font-size:15px;line-height:1.45}
+.iac{display:flex;gap:8px}
+.iac a{display:flex;align-items:center;gap:8px;padding:9px 13px;border-radius:4px;border:1.5px solid;font-size:15px;font-weight:500;text-decoration:none;white-space:nowrap}
+.iac .x{background:var(--xl);border-color:var(--xl);color:var(--bg)}
+.iac .p{color:var(--ink);border-color:var(--ink)}
+.iac a:hover{text-decoration:underline;text-underline-offset:3px}
+.mod{margin-top:32px;border-top:2px solid var(--xl);padding-top:18px}
+.mod h3{font-size:22px;margin-bottom:2px}
+.mod .met{color:var(--soft);font-size:15px;margin-bottom:18px}
+.mgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,48px);align-items:start}
+.res{margin:0}
+.res dt{font-weight:600;font-size:16px}
+.res dd{margin:0 0 14px;font-size:15px;line-height:1.55}
+.vis{margin:0;position:sticky;top:16px}
+.tabs{display:flex;flex-wrap:wrap;gap:0 2px;border-bottom:1.5px solid var(--xl)}
+.tabs button{font:inherit;font-size:14px;color:var(--soft);background:none;border:0;border-radius:4px 4px 0 0;padding:9px 12px;min-height:40px;cursor:pointer}
+.tabs button:hover{color:var(--ink)}
+.tabs button[aria-selected=true]{background:var(--xl);color:var(--bg);font-weight:600}
+.folha{overflow-x:auto;background:#fff;border:1px solid var(--line);border-top:0}
+.folha[hidden]{display:none}
+.folha img{display:block;height:auto;max-width:100%}
+.vis figcaption{font-size:14px;color:var(--soft);margin-top:8px}
 .ruler{background:var(--panel);border-radius:6px;padding:18px 18px 14px}
 .ruler h3{font-size:16px}
 .rrow{display:grid;grid-template-columns:72px minmax(0,1fr);align-items:center;border-top:1px solid var(--line)}
@@ -83,12 +115,11 @@ li{margin-bottom:9px}
 .rev{margin-top:28px;border-left:3px solid var(--alvo);padding:4px 0 4px 18px}
 .rev p{max-width:62em}
 .src{font-size:14px;color:var(--soft);margin-top:20px}
-.meth{font-size:15px;color:var(--soft);margin-top:14px}
 .cred .mk.p{color:var(--preco)}
 .cred h2 small{font-size:15px;font-weight:400;color:var(--soft);letter-spacing:0}
 footer{font-size:14px;color:var(--soft)}
-@media(max-width:860px){.top,.grid,.cols{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:520px){.rrow{grid-template-columns:minmax(0,1fr)}.rlab{padding-top:8px}.track{margin:0 30px}.srow{grid-template-columns:86px minmax(0,1fr)}.scale{padding-left:98px}.mk{font-size:12px}.figs strong{font-size:19px}}
+@media(max-width:860px){.top,.grid,.cols,.mgrid{grid-template-columns:minmax(0,1fr)}.vis{position:static}.irow{grid-template-columns:minmax(0,1fr);gap:10px}.folha img.larga{max-width:none;width:680px}}
+@media(max-width:520px){.rrow{grid-template-columns:minmax(0,1fr)}.rlab{padding-top:8px}.track{margin:0 30px}.srow{grid-template-columns:86px minmax(0,1fr)}.scale{padding-left:98px}.mk{font-size:12px}.figs strong{font-size:19px}.iac a{flex:1;justify-content:center;padding:10px 4px;gap:6px;font-size:14px}}
 </style></head><body>
 
 <section class="band"><div class="in top">
@@ -106,6 +137,8 @@ footer{font-size:14px;color:var(--soft)}
   </div>
 </div></section>
 
+<section class="band idx" id="modelos"><div class="in"><h2>Modelos e relatórios por empresa</h2><div id="idx"></div></div></section>
+
 <div id="reps"></div>
 
 <section class="band rep cred" id="localiza"><div class="in">
@@ -119,8 +152,7 @@ footer{font-size:14px;color:var(--soft)}
         <div><span>Rating</span><strong style="font-size:18px">AAA(bra) Fitch</strong></div>
         <div class="wide"><span>Emissão</span><strong style="font-size:16px;white-space:normal;font-weight:500">47ª emissão, R$ 1,8 bi, DI + 1,25%, vencimento 23/06/2033, fiança da Localiza Fleet</strong></div>
       </div>
-      <div class="dl"><a class="p" href="arquivos/localiza-renth7.pdf" target="_blank" rel="noopener">Abrir relatório em PDF</a>
-      <a class="x" href="arquivos/Modelo_RENTH7_Localiza.xlsx" download>Baixar modelo em Excel</a></div>
+      <div id="ac-localiza"></div>
     </div>
     <div>
       <div class="ruler"><h3>Spread sobre o DI, em % ao ano, duration próxima de 4 anos</h3>
@@ -134,9 +166,9 @@ footer{font-size:14px;color:var(--soft)}
         </div></div>
         <p class="rngl">Escala de 0% a 3%. Faixa azul: Sabesp e Raia Drogasil (AAA). Faixa vermelha: spread justo de 1,40% a 1,55%. Movida tem duration menor (0,2 a 1,5 ano); a Vamos negocia entre 3,66% e 4,62%. Fonte: ANBIMA Data.</p>
       </div>
-      <p class="meth">Análise de crédito com escritura, releases 2021–3T26 e taxas indicativas da ANBIMA. Perfil: renda fixa pós-fixada de crédito privado AAA, para carteiras conservadoras que aceitam prazo de 7 anos. Alavancagem medida também pelo EBITDA-A (EBITDA menos depreciação de carros), curva de crédito contra pares e emissores AAA de outros setores, e três cenários para 2027 com teste dos covenants.</p>
     </div>
   </div>
+  <div id="mod-localiza"></div>
   <div class="cols">
     <div><h3>Tese em cinco linhas</h3><ol>
       <li>Risco de calote baixo: caixa de R$ 11,4 bi cobre 2,3 vezes a dívida de curto prazo, e a dívida líquida equivale a 0,57x o valor da frota.</li>
@@ -196,11 +228,75 @@ const R=[
  fontes:"10-K FY2025, 10-Q e release do 1T26 (SEC e abc.xyz/investor); release de precificação da emissão (abc.xyz, 03/06/2026); rodada da Waymo, CNBC (fev/2026); múltiplos de pares, Wisesheets e Macrotrends (jul/2026).",
  pdf:"alphabet.pdf",xlsx:"Modelo_GOGL34_Alphabet.xlsx"}
 ];
-const SHOW_XLSX=true;
 R.forEach(r=>{r.data=r.data||"julho/2026";r.precoLbl=r.precoLbl||"Preço em jul/2026";r.alvoLbl=r.alvoLbl||"Preço-alvo, jul/2027";});
 const brl=v=>"R$ "+v.toFixed(2).replace(".",",");
 const pct=v=>(v>0?"+":v<0?"−":"")+Math.abs(v).toFixed(1).replace(".",",")+"%";
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+
+// Modelos: textos e números lidos das planilhas em arquivos/; imagens em previas/ geradas das próprias abas
+const M={
+vale:{nome:"Vale",sub:"VALE3 · Venda",pdf:"vale.pdf",pags:7,xlsx:"Modelo_VALE3_Vale.xlsx",abas:10,form:305,img:"vale",
+ met:"DCF (FCFF), WACC, EV/EBITDA, sensibilidade e cenários",
+ res:[["Premissas operacionais","Produção de minério de 332,5 Mt em 2027 e 350 Mt em 2030. Finos realizados a 89% da referência 61% Fe, custo-caixa de US$ 56/t em 2027 e US$ 52,5/t em 2031 (real). Vendas de cobre passam de 395 kt para 500 kt. Os custos unitários foram calibrados por EBITDA ÷ volume do 9M26."],
+ ["Fluxo de caixa projetado","EBITDA de finos, pelotas, cobre e níquel, ano a ano, de 2027 a 2031. Dele saem IR caixa (12% do EBIT), capex e ajustes de coligadas, streaming e Brumadinho. O FCFF vai de US$ 1,3 bi em 2027 a US$ 3,7 bi em 2031, com desconto no meio do ano."],
+ ["WACC e valor terminal","Ke em dólar de 11,8%: Treasury de 5,01%, CDS de 1,75% e beta 1,0 sobre prêmio de 5%. Dívida a 3,9% após IR, pesos a mercado de 73% e 27%. O WACC fica em 9,6%. O valor terminal, por Gordon com g de 2%, representa 82% do EV."],
+ ["Análise de sensibilidade","Três matrizes: alvo por minério de longo prazo × câmbio, DCF por WACC × g e EBITDA 2027E por minério × cobre. Três cenários de minério (US$ 76, 84 e 92/t), com probabilidades de 25%, 50% e 25%."],
+ ["Principais conclusões","O DCF rolado em 12 meses dá R$ 43,98 e o EV/EBITDA, R$ 38,57. O alvo ponderado é R$ 42,36, 27,5% abaixo do preço, que embute minério de longo prazo a US$ 87,3/t."]],
+ abasImg:[["Projeções","Projecoes","A1:G29",862,1500,989,"Preço, volume, custo e EBITDA por segmento, 2027–2031."],["Fluxo de caixa","Projecoes","A1:G39",862,1500,495,"Do EBITDA ao FCFF e ao valor presente (linhas 5 a 29 recolhidas)."],["WACC","WACC","A1:B12",498,1371,679,"Custo de capital em dólar, componente a componente."],["Valuation","Valuation","A1:B35",554,1500,1845,"DCF, EV/EBITDA, o que o preço embute e o alvo de 12 meses."],["Sensibilidade","Sensibilidade","A9:G17",848,1500,331,"Alvo por minério de longo prazo × câmbio."]]},
+itau:{nome:"Itaú Unibanco",sub:"ITUB4 · Neutro",pdf:"itau.pdf",pags:6,xlsx:"Modelo_ITUB4_Itau.xlsx",abas:10,form:240,img:"itau",
+ met:"P/VP justificado, P/L, desconto de dividendos (DDM), sensibilidade e cenários",
+ res:[["Premissas operacionais","ROE sustentável de 23%, abaixo dos 24,8% do 1T26, e dividend yield de 7,2%. O VPA projetado (R$ 20,55) e o LPA 2027E (R$ 4,94) foram derivados dos alvos do relatório, e a planilha identifica essas células."],
+ ["Fluxo de caixa projetado","Sem FCFF: em banco, depósito é insumo operacional e o capital regulatório limita a distribuição. O fluxo usado é o de dividendos, R$ 3,19 por ação em 12 meses, perpetuado a 5,5% ao ano."],
+ ["Custo de capital e valor terminal","Ke forward de 13,5%, comparado na planilha ao CAPM à vista de 16,8% (NTN-B de 11,3% e beta 1,0 sobre prêmio de 5,5%). WACC não se aplica. O múltiplo justo é (ROE − g) ÷ (Ke − g) = 2,19x."],
+ ["Análise de sensibilidade","P/VP justificado por Ke × ROE, Ke × g e g × ROE, e DDM por Ke × g. Uma quinta matriz refaz Ke × ROE com o VPA da revisão de nov/2026."],
+ ["Principais conclusões","No caso-base, o P/VP dá R$ 44,95, o P/L R$ 44,46 e o DDM R$ 39,87. O retorno total esperado em 12 meses é de 6,5%, abaixo da Selic. Na revisão de nov/2026, o alvo ponderado é R$ 43,34."]],
+ abasImg:[["Premissas","Premissas","A24:C35",540,1487,671,"Premissas do analista (A) e dados de mercado (T)."],["Valuation","Valuation","A1:B24",540,1487,1303,"Custo de capital, três métodos e testes de consistência."],["Sensibilidade","Sensibilidade","A4:F12",617,1500,455,"Valor por ação conforme Ke e ROE sustentável."],["Pares","Historico","A11:C17",568,1500,393,"ROE do 1T26 e P/VP dos bancos comparados."],["Revisão nov/2026","Revisao1","A16:B29",568,1500,743,"Alvos por método com os dados do 3T26."]]},
+berkshire:{nome:"Berkshire Hathaway",sub:"BERK34 · Manter",pdf:"berkshire.pdf",pags:6,xlsx:"Modelo_BERK34_Berkshire.xlsx",abas:10,form:201,img:"berkshire",
+ met:"P/VP sobre VPA projetado, soma das partes, múltiplo de lucro operacional, sensibilidade e cenários",
+ res:[["Premissas operacionais","VPA de US$ 337,16 em mar/2026, com crescimento de 7,0% a.a. por 15 meses, até US$ 366,92. P/VP de 1,45x, contra mediana de 1,42x em 13 anos. Negócios operacionais a 12x o lucro ex-investimentos de US$ 32,4 bi em 2026E."],
+ ["Fluxo de caixa projetado","Sem DCF: caixa, títulos e ações a mercado somam 64% do valor bruto. O que se projeta é o patrimônio por ação, em três ritmos (4,5%, 7,0% e 9,0% a.a.)."],
+ ["Custo de capital e valor terminal","Não se aplicam. A soma das partes parte de US$ 702,7 bi em caixa e investimentos, acrescenta US$ 388,8 bi dos negócios operacionais e desconta US$ 19,9 bi de dívida da holding."],
+ ["Análise de sensibilidade","Alvo por P/VP × crescimento do VPA, soma das partes por parcela do float deduzida × múltiplo operacional e valor por BDR com múltiplos de 18x a 24x."],
+ ["Principais conclusões","O P/VP dá alvo de R$ 136,20 e a soma das partes, cerca de R$ 127, perto do preço de R$ 126,46. O ganho vem do crescimento do VPA (+8,8%); o múltiplo tira 1,0%. Na revisão de nov/2026, o alvo é R$ 158,68, 5,3% abaixo do preço."]],
+ abasImg:[["Premissas","Premissas","A17:C31",554,1500,813,"Crescimento do VPA, P/VP e múltiplos, com o tipo de cada dado."],["Valuation","Valuation","A4:B24",554,1500,1120,"VPA projetado, alvo e soma das partes."],["Cenários","Cenarios","A3:D9",680,1500,329,"Pessimista, base e otimista."],["Sensibilidade","Sensibilidade","A3:F11",617,1500,455,"Alvo por P/VP × crescimento do VPA."],["Float","Sensibilidade","A14:F20",617,1500,362,"Soma das partes por parcela do float deduzida × múltiplo."]]},
+alphabet:{nome:"Alphabet",sub:"GOGL34 · Manter",pdf:"alphabet.pdf",pags:6,xlsx:"Modelo_GOGL34_Alphabet.xlsx",abas:11,form:444,img:"alphabet",
+ met:"P/L sobre LPA limpo, DCF (FCFF) em três cenários, soma das partes e sensibilidade",
+ res:[["Premissas operacionais","No cenário base, Services cresce 11% em 2026E e 6% em 2030E; Cloud, 60% e 15%. Capex de US$ 180 bi em 2026 e US$ 210 bi em 2027. O LPA limpo é de US$ 11,85 em 2026E e US$ 13,31 em 2027E."],
+ ["Fluxo de caixa projetado","Três blocos (bear, base e bull), de 2026E a 2030E: receita por segmento, EBIT, NOPAT, D&A, capex e giro. O FCFF base sai de −US$ 19,1 bi em 2026 para US$ 109,0 bi em 2030. Os direcionadores são uma reconstrução: a margem de Services foi calibrada para reproduzir os valores do relatório, e a planilha marca essas células em laranja."],
+ ["WACC e valor terminal","O WACC de 10,1% entra como premissa, com beta de referência de 1,25, sem abertura por componente. Valor terminal = NOPAT × (1 + g) × (1 − g ÷ ROIC) ÷ (WACC − g), com g de 3,5% e ROIC de 20% no base. Ele passa de 90% do EV."],
+ ["Análise de sensibilidade","DCF por WACC × g e P/L × LPA para 2026E e 2027E. Uma tabela à parte procura o WACC que iguala o DCF ao preço: cerca de 6,7%."],
+ ["Principais conclusões","O P/L de 26x dá alvo de R$ 147,62. O DCF fica em R$ 42,28, R$ 68,22 e R$ 92,02 nos três cenários, todos abaixo do preço de R$ 153,60. Na revisão de nov/2026, o alvo é R$ 150,89."]],
+ abasImg:[["Projeções e FCFF","Projecao","A28:G48",890,1500,697,"Cenário base: receita por segmento, margens, capex e FCFF."],["P/L e DCF","Valuation","A4:D20",792,1500,641,"Resultado dos dois métodos em três cenários."],["Soma das partes","Valuation","A34:B40",568,1500,393,"Services, Cloud e Waymo, em US$ bi."],["WACC × g","Sensibilidade","A3:G10",694,1500,363,"DCF base por BDR conforme WACC e g terminal."],["P/L × LPA","Sensibilidade","A22:F30",603,1500,465,"Alvo de 12 meses conforme P/L e LPA 2027E."]]},
+localiza:{nome:"Localiza",sub:"RENTH7 · Manter (crédito)",pdf:"localiza-renth7.pdf",pags:20,xlsx:"Modelo_RENTH7_Localiza.xlsx",abas:8,form:171,img:"localiza",
+ met:"Análise de crédito: covenants, EBITDA-A, liquidez e LTV, spread justo e cenários de estresse",
+ metodo:"Análise de crédito com escritura, releases 2021–3T26 e taxas indicativas da ANBIMA. Perfil: renda fixa pós-fixada de crédito privado AAA, para carteiras conservadoras que aceitam prazo de 7 anos. Alavancagem medida também pelo EBITDA-A (EBITDA menos depreciação de carros), curva de crédito contra pares e emissores AAA de outros setores, e três cenários para 2027 com teste dos covenants.",
+ res:[["Premissas operacionais","Para 2027, EBITDA base de R$ 16,4 bi, cerca de 5% acima dos 12 meses até set/2026, depreciação de carros de R$ 5,95 bi e despesa financeira de R$ 4,8 bi. O estresse corta o EBITDA em 8% e o preço do seminovo em 10%; o severo, em 15% e 20%."],
+ ["Fluxo de caixa projetado","Sem FCFF. A geração é medida pelo EBITDA-A, R$ 8,3 bi em 2025, e os vencimentos são comparados ao caixa: os R$ 11,4 bi cobrem o principal que vence até o fim de 2028."],
+ ["Custo de capital e valor terminal","Não se aplicam, porque o papel é dívida. O spread justo soma AAA defensivo (0,60%), prêmio de setor e ativo (0,65% a 0,75%) e prêmio pelo choque de seminovos (0,15% a 0,20%): DI + 1,40% a 1,55%."],
+ ["Análise de sensibilidade","Três cenários para 2027 com teste dos dois covenants e retorno em 12 meses para quatro níveis de spread, de CDI + 1,64% a CDI − 0,26%."],
+ ["Principais conclusões","A taxa de DI + 1,36% está 4 a 19 pb abaixo do justo. No severo, a dívida líquida chega a 2,7x o EBITDA, dentro do limite de 4,0x, mas o EBITDA-A cobre só 0,4x da despesa financeira."]],
+ abasImg:[["Histórico","Historico","A4:G22",862,1500,766,"Dados de 2021 ao 3T26 e métricas calculadas (R$ milhões)."],["Liquidez","Liquidez","A4:B32",498,1371,1592,"Caixa, LTV e vencimentos (R$ milhões)."],["Spread justo","Preco","A12:C18",554,1500,435,"Construção do spread por componente."],["Premissas 2027","Cenarios","A4:D13",666,1500,519,"Hipóteses dos três cenários."],["Estresse","Cenarios","A16:E31",778,1500,616,"Resultado dos cenários e teste dos covenants."]]}
+};
+const icoX=`<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="1.5"/><path d="M3 9.3h18M3 14.6h18M9.5 4v16"/></svg>`;
+const icoP=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4.5 4.5V21H6zM14 3v4.5h4.5M9 12h6.5M9 16h6.5"/></svg>`;
+// O visualizador do Excel on-line abre a planilha publicada, sem download
+const verXlsx=m=>"https://view.officeapps.live.com/op/view.aspx?src="+encodeURIComponent("https://victorvsw.github.io/arquivos/"+m.xlsx);
+const acessos=id=>{const m=M[id];return `<div class="dl">
+  <a class="x" href="${verXlsx(m)}" target="_blank" rel="noopener">${icoX}<span>Visualizar modelo financeiro<small>Excel no navegador, ${m.abas} abas e ${m.form} fórmulas</small></span></a>
+  <a class="p" href="arquivos/${m.pdf}" target="_blank" rel="noopener">${icoP}<span>Abrir relatório em PDF<small>Texto da análise, ${m.pags} páginas</small></span></a>
+  <a class="d" href="arquivos/${m.xlsx}" download>Baixar a planilha original (.xlsx)</a></div>`};
+const painel=(id,metodo)=>{const m=M[id];return `<div class="mod">
+  <h3>O que há no modelo financeiro</h3><p class="met">${esc(m.met)}</p>
+  <div class="mgrid"><dl class="res">${[["Metodologia",metodo||m.metodo]].concat(m.res).map(([t,d])=>`<dt>${esc(t)}</dt><dd>${esc(d)}</dd>`).join("")}</dl>
+  <figure class="vis"><div class="tabs" role="tablist" aria-label="Abas do modelo: ${esc(m.nome)}">${m.abasImg.map((a,i)=>`<button type="button" role="tab" id="t-${id}-${i}" aria-controls="f-${id}-${i}" aria-selected="${!i}" tabindex="${i?-1:0}">${esc(a[0])}</button>`).join("")}</div>
+  ${m.abasImg.map((a,i)=>`<div class="folha" role="tabpanel" id="f-${id}-${i}" aria-labelledby="t-${id}-${i}"${i?" hidden":""}><a href="previas/${m.img}-${i+1}.webp" target="_blank" rel="noopener" title="Ampliar imagem"><img ${a[3]>600?`class="larga" `:""}src="previas/${m.img}-${i+1}.webp" width="${a[3]}" height="${Math.round(a[3]*a[5]/a[4])}" loading="lazy" alt="Aba ${esc(a[1])} da planilha: ${esc(a[6])}"></a></div>`).join("")}
+  <figcaption>${m.abasImg.map((a,i)=>`<span${i?" hidden":""}>${esc(a[6])} Aba ${esc(a[1])}, células ${a[2]}.</span>`).join("")}</figcaption></figure></div></div>`};
+
+document.getElementById("idx").innerHTML=Object.entries(M).map(([id,m])=>`<div class="irow"><b><a href="#${id}">${esc(m.nome)}</a><small>${esc(m.sub)}</small></b><p>${esc(m.met)}</p>
+  <div class="iac"><a class="x" href="${verXlsx(m)}" target="_blank" rel="noopener" aria-label="Modelo em Excel: ${esc(m.nome)}">${icoX}Modelo em Excel</a><a class="p" href="arquivos/${m.pdf}" target="_blank" rel="noopener" aria-label="Relatório em PDF: ${esc(m.nome)}">${icoP}Relatório em PDF</a></div></div>`).join("");
+document.getElementById("ac-localiza").innerHTML=acessos("localiza");
+document.getElementById("mod-localiza").innerHTML=painel("localiza");
 
 document.getElementById("navs").innerHTML=R.map(r=>`<a href="#${r.id}">${esc(r.nome)}</a>`).join("")+`<a href="#localiza">Localiza (crédito)</a>`;
 
@@ -236,11 +332,11 @@ document.getElementById("reps").innerHTML=R.map(r=>`
         <div><span>Até o alvo</span><strong>${pct(r.up)}</strong></div>
         <div><span>Perfil</span><strong style="font-size:18px;white-space:normal">${esc(r.perfil)}</strong></div>
       </div>
-      <div class="dl"><a class="p" href="arquivos/${r.pdf}" target="_blank" rel="noopener">Abrir relatório em PDF</a>
-      ${SHOW_XLSX?`<a class="x" href="arquivos/${r.xlsx}" download>Baixar modelo em Excel</a>`:``}</div>
+      ${acessos(r.id)}
     </div>
-    <div>${ruler(r)}<p class="meth">${esc(r.metodo)}</p></div>
+    <div>${ruler(r)}</div>
   </div>
+  ${painel(r.id,r.metodo)}
   <div class="cols">
     <div><h3>Tese em cinco linhas</h3><ol>${r.tese.map(t=>`<li>${esc(t)}</li>`).join("")}</ol></div>
     <div><h3>Principais riscos</h3><ul>${r.riscos.map(([a,b])=>`<li><strong>${esc(a)}.</strong> ${esc(b)}</li>`).join("")}</ul></div>
@@ -248,6 +344,13 @@ document.getElementById("reps").innerHTML=R.map(r=>`
   ${r.rev?`<div class="rev"><h3>Revisão de 13/11/2026: alvo de ${brl(r.rev.alvo)}, preço de ${brl(r.rev.preco)}, ${pct(r.rev.up)}</h3><p>${esc(r.rev.txt)}</p></div>`:``}
   <p class="src">Fontes: ${esc(r.fontes)}</p>
 </div></section>`).join("");
+
+document.querySelectorAll(".vis").forEach(v=>{
+  const t=[...v.querySelectorAll("[role=tab]")],f=[...v.querySelectorAll(".folha")],c=[...v.querySelectorAll("figcaption span")];
+  const abre=k=>t.forEach((b,i)=>{b.setAttribute("aria-selected",i===k);b.tabIndex=i===k?0:-1;f[i].hidden=c[i].hidden=i!==k});
+  t.forEach((b,i)=>{b.onclick=()=>abre(i);b.onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){const k=(i+d+t.length)%t.length;abre(k);t[k].focus();e.preventDefault()}}});
+});
+if(location.hash){const alvo=document.getElementById(location.hash.slice(1));if(alvo)alvo.scrollIntoView()}
 }
 </script>
 </body></html>
