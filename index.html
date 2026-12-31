@@ -124,13 +124,13 @@ footer{font-size:14px;color:var(--soft)}
 
 <section class="band"><div class="in top">
   <div>
-    <h1>Cinco valuations e nenhuma compra</h1>
-    <p class="lede">Relatórios de equity research sobre Marcopolo, Vale, Itaú, Berkshire Hathaway e Alphabet, com modelo próprio e fonte de cada número. A Marcopolo (dez/2026) é a mais recente, com recomendação neutra; a Vale (dez/2026) é a única venda. Em crédito, a debênture RENTH7, da Localiza (dez/2026).</p>
+    <h1>Cinco valuations e uma compra</h1>
+    <p class="lede">Relatórios de equity research sobre Marcopolo, Vale, Itaú, Berkshire Hathaway e Alphabet, com modelo próprio e fonte de cada número. A Marcopolo (dez/2026) é a única compra, pela qualidade da empresa; a Vale (dez/2026) é a única venda. Em crédito, a debênture RENTH7, da Localiza (dez/2026).</p>
     <nav class="navs" id="navs"></nav>
   </div>
   <div class="sum">
     <h3>Variação do preço até o alvo de 12 meses</h3>
-    <p class="note">Relatórios de jul/2026 com revisão de 13/11/2026; Vale em 04/12/2026; Marcopolo em 30/12/2026.</p>
+    <p class="note">Relatórios de jul/2026 com revisão de 13/11/2026; Vale em 04/12/2026; Marcopolo em 30/12/2026, pelo alvo do modelo, sem o prêmio de qualidade que sustenta a compra.</p>
     <div id="sum"></div>
     <div class="scale"><span>−30%</span><span>−20%</span><span>−10%</span><span>0%</span><span>+10%</span><span>+20%</span></div>
     <div class="key"><span><i style="border:2px solid var(--soft)"></i>Julho/2026</span><span><i style="background:var(--alvo)"></i>Posição atual (nov ou dez/2026)</span></div>
@@ -188,18 +188,18 @@ footer{font-size:14px;color:var(--soft)}
 </div></section>
 
 <footer class="band"><div class="in">
-  <p>Material educacional, elaborado por estudante sem certificação CNPI. Não constitui recomendação de investimento nos termos da Resolução CVM 20/2021. Preços de 13/11/2026 (Itaú, Berkshire, Alphabet; fechamentos do Yahoo Finance), de 03/12/2026 (Vale) e de 30/12/2026 (Marcopolo) conforme os modelos. Os relatórios de jul/2026 são anteriores à regra fixa de recomendação adotada em dez/2026 (venda quando o retorno total esperado fica abaixo da Selic esperada); por ela, Itaú, Berkshire e Alphabet apontariam venda, e as recomendações originais foram mantidas até a próxima revisão completa. Taxas de debêntures: ANBIMA Data, 03/12/2026.</p>
+  <p>Material educacional, elaborado por estudante sem certificação CNPI. Não constitui recomendação de investimento nos termos da Resolução CVM 20/2021. Preços de 13/11/2026 (Itaú, Berkshire, Alphabet; fechamentos do Yahoo Finance), de 03/12/2026 (Vale) e de 30/12/2026 (Marcopolo) conforme os modelos. Os relatórios de jul/2026 são anteriores à regra fixa de recomendação adotada em dez/2026 (venda quando o retorno total esperado fica abaixo da Selic esperada); por ela, Itaú, Berkshire e Alphabet apontariam venda, e as recomendações originais foram mantidas até a próxima revisão completa. Na Marcopolo, a regra daria neutro, e a compra é um julgamento qualitativo do analista. Taxas de debêntures: ANBIMA Data, 03/12/2026.</p>
 </div></footer>
 
 <script>
 {
 const R=[
-{id:"marcopolo",nome:"Marcopolo",tk:"POMO4 · carrocerias de ônibus, Brasil",data:"dezembro/2026",rec:"Neutro",preco:3.10,alvo:3.41,up:10.1,perfil:"Cíclica, dividendos",
- precoLbl:"Preço em 30/12/2026",alvoLbl:"Preço-alvo, dez/2027",
- rng:[1.83,4.87],rngTxt:"Faixa: alvo nos cenários pessimista e otimista (R$ 1,83 a R$ 4,87). O alvo de R$ 3,41 pondera os três cenários em 30%, 50% e 20%; sozinho, o caso-base dá R$ 3,78.",
- metodo:"DCF de FCFF em reais da operação industrial (peso 70%; WACC de 17,6%, g de 4%), com Banco Moneo a 1,0x o patrimônio e coligadas a 0,8x o valor contábil, e P/L de 6,0x sobre o lucro 2027E (30%). O alvo final pondera três cenários de margem e volume.",
- tese:["A R$ 3,10, o preço embute margem EBITDA industrial de 11,4% para sempre, quase a do 3T26 (11,6%), trimestre com só 2 ônibus escolares entregues, contra 631 um ano antes.","No caso-base a margem chega a 12,5% em 2029, abaixo dos 17,2% de 2025, e o valor justo hoje é R$ 3,53 por ação.","O lucro 2027E de R$ 733 mi fica 4% abaixo do Bradesco BBI (R$ 763 mi) e 16% abaixo do Itaú BBA (R$ 873 mi). A mediana de nove alvos, R$ 5,50, exige margem de longo prazo perto de 16,8%.","A dívida líquida industrial é de R$ 341 mi, 0,3x o EBITDA de 12 meses: há fôlego para esperar a retomada, que a administração não prevê até o início de 2027.","Retorno total de 18,9%, contra Selic esperada de 12,75% e Ke de 18,3%. Vira compra abaixo de R$ 3,04 e venda acima de R$ 3,27."],
- riscos:[["Margem","Cada ponto percentual, em todos os anos, move o alvo do caso-base em R$ 0,40."],["Caminho da Escola","5.210 unidades da Fase 13 dependem da adesão de estados e municípios; outras 2.000 aguardam decisão do TCU."],["Juros","A renovação da frota rodoviária depende de crédito, e o programa Move II pode ter antecipado compras de 2027."],["Exterior","México sem retomada, Argentina em reestruturação e volume menor na Austrália em 2027."],["Peso dos cenários","Só com o caso-base, o retorno total seria de 31,4% e a regra apontaria compra."]],
+{id:"marcopolo",nome:"Marcopolo",tk:"POMO4 · carrocerias de ônibus, Brasil",data:"dezembro/2026",rec:"Compra",preco:3.10,alvo:3.41,up:10.1,perfil:"Cíclica, dividendos",
+ precoLbl:"Preço em 30/12/2026",alvoLbl:"Alvo do modelo, dez/2027",upLbl:"Até o alvo do modelo",mkAlvo:"Modelo",
+ rng:[1.83,4.87],rngTxt:"Faixa: alvo nos cenários pessimista e otimista (R$ 1,83 a R$ 4,87). O alvo de R$ 3,41 pondera os três cenários em 30%, 50% e 20%; sozinho, o caso-base dá R$ 3,78. O analista estima alvo acima do modelo pela qualidade da empresa, sem número atribuído.",
+ metodo:"DCF de FCFF em reais da operação industrial (peso 70%; WACC de 17,6%, g de 4%), com Banco Moneo a 1,0x o patrimônio e coligadas a 0,8x o valor contábil, e P/L de 6,0x sobre o lucro 2027E (30%). O alvo do modelo pondera três cenários de margem e volume. A recomendação de compra é um julgamento qualitativo, feito fora da planilha.",
+ tese:["Compra pela qualidade da empresa: 53,4% da produção brasileira de rodoviários no 3T26, ROIC de 20,0% em 12 meses, acima do WACC de 17,6%, e dívida líquida industrial de 0,3x o EBITDA. O alvo estimado supera o do modelo e não tem número, porque essa qualidade não pode ser calculada explicitamente.","A R$ 3,10, o preço embute margem EBITDA industrial de 11,4% para sempre, quase a do 3T26 (11,6%), trimestre com só 2 ônibus escolares entregues, contra 631 um ano antes.","No caso-base a margem chega a 12,5% em 2029, abaixo dos 17,2% de 2025, e o valor justo hoje é R$ 3,53 por ação.","O lucro 2027E de R$ 733 mi fica 4% abaixo do Bradesco BBI (R$ 763 mi) e 16% abaixo do Itaú BBA (R$ 873 mi). A mediana de nove alvos, R$ 5,50, exige margem de longo prazo perto de 16,8%.","No modelo, o retorno total é de 18,9%, contra Selic esperada de 12,75% e corte de 21,3% para compra: a regra, sozinha, daria neutro."],
+ riscos:[["Margem","Cada ponto percentual, em todos os anos, move o alvo do caso-base em R$ 0,40."],["Caminho da Escola","5.210 unidades da Fase 13 dependem da adesão de estados e municípios; outras 2.000 aguardam decisão do TCU."],["Juros","A renovação da frota rodoviária depende de crédito, e o programa Move II pode ter antecipado compras de 2027."],["Exterior","México sem retomada, Argentina em reestruturação e volume menor na Austrália em 2027."],["Julgamento","Se a qualidade não se confirmar, resta o alvo do modelo, de R$ 3,41, e a leitura neutra. Sinais: ROIC abaixo do WACC ou participação em rodoviários abaixo de 50%."]],
  rev:null,
  fontes:"Releases 4T25, 2T26 e 3T26 e ITR 2T26 (Marcopolo); teleconferência do 3T26 (StockAnalysis); Focus (BCB, 28/12/2026); NTN-B 2035 da ANBIMA via fidcs.com.br (30/12/2026); preço na SpaceMoney; alvos no Diário do Transporte (21/12/2026), BPMoney e Guia do Investidor.",
  pdf:"marcopolo.pdf",xlsx:"Modelo_POMO4_Marcopolo.xlsx"},
@@ -245,14 +245,14 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 
 // Modelos: textos e números lidos das planilhas em arquivos/; imagens em previas/ geradas das próprias abas
 const M={
-marcopolo:{nome:"Marcopolo",sub:"POMO4 · Neutro",pdf:"marcopolo.pdf",pags:7,xlsx:"Modelo_POMO4_Marcopolo.xlsx",abas:10,form:331,img:"marcopolo",
+marcopolo:{nome:"Marcopolo",sub:"POMO4 · Compra",pdf:"marcopolo.pdf",pags:7,xlsx:"Modelo_POMO4_Marcopolo.xlsx",abas:10,form:332,img:"marcopolo",
  met:"DCF (FCFF), WACC, P/L, avaliação à parte do banco e das coligadas, sensibilidade e cenários",
  res:[["Premissas operacionais","Volume de 13.150 unidades em 2027 e 14.500 em 2031, contra 15.048 em 2025, em três mercados: Brasil, exportação e operações no exterior. A receita sai de volume × receita por unidade. A margem EBITDA industrial, sem equivalência, Banco Moneo e reestruturação, passa de 11,8% em 2027 para 12,5% a partir de 2029."],
  ["Fluxo de caixa projetado","EBITDA industrial de R$ 946 mi em 2027 e R$ 1.280 mi em 2031. Dele saem imposto de 25% sobre o EBIT, investimentos e capital de giro de 20% da variação da receita. O FCFF vai de R$ 530 mi para R$ 630 mi, com desconto no meio do ano."],
  ["WACC e valor terminal","Ke em reais de 18,3%: NTN-B 2035 de 7,41% com inflação de 4,0% e beta 1,2 sobre prêmio de 5,5%. O WACC fica em 17,6%. O valor terminal, por Gordon com g de 4% e imposto de 30%, representa 56% do EV."],
  ["Análise de sensibilidade","Três matrizes: alvo por margem × volume, DCF por WACC × g e lucro por ação 2027E por margem × volume. Três cenários, com probabilidades de 30%, 50% e 20%."],
- ["Principais conclusões","O DCF rolado em 12 meses dá R$ 3,88 e o P/L, R$ 3,53. O caso-base vale R$ 3,78 e o alvo ponderado, R$ 3,41, 10,1% acima do preço, que embute margem de longo prazo de 11,4%."]],
- abasImg:[["Projeções", "Projecoes", "A1:K31", 1156, 1500, 786, "Volume, receita por unidade, EBITDA e lucro, de 2025 a 2031."], ["Fluxo de caixa", "Projecoes", "A1:K40", 1156, 1500, 541, "Do EBITDA ao FCFF e ao valor presente (linhas 5 a 23 recolhidas)."], ["WACC", "WACC", "A1:B13", 526, 1448, 731, "Custo de capital em reais, componente a componente."], ["Valuation", "Valuation", "A1:B45", 596, 1500, 2191, "DCF, P/L, o que o preço embute, alvo e regra de recomendação."], ["Sensibilidade", "Sensibilidade", "A9:F16", 820, 1500, 307, "Alvo do caso-base por margem de longo prazo × volume."]]},
+ ["Principais conclusões","O DCF rolado em 12 meses dá R$ 3,88 e o P/L, R$ 3,53. O caso-base vale R$ 3,78 e o alvo ponderado do modelo, R$ 3,41, 10,1% acima do preço, que embute margem de longo prazo de 11,4%. A regra dá neutro; a recomendação de compra é do analista e está registrada à parte na planilha."]],
+ abasImg:[["Projeções", "Projecoes", "A1:K31", 1156, 1500, 786, "Volume, receita por unidade, EBITDA e lucro, de 2025 a 2031."], ["Fluxo de caixa", "Projecoes", "A1:K40", 1156, 1500, 541, "Do EBITDA ao FCFF e ao valor presente (linhas 5 a 23 recolhidas)."], ["WACC", "WACC", "A1:B13", 526, 1448, 731, "Custo de capital em reais, componente a componente."], ["Valuation", "Valuation", "A1:B46", 596, 1500, 2239, "DCF, P/L, o que o preço embute, alvo do modelo, regra e recomendação do analista."], ["Sensibilidade", "Sensibilidade", "A9:F16", 820, 1500, 307, "Alvo do caso-base por margem de longo prazo × volume."]]},
 vale:{nome:"Vale",sub:"VALE3 · Venda",pdf:"vale.pdf",pags:7,xlsx:"Modelo_VALE3_Vale.xlsx",abas:10,form:305,img:"vale",
  met:"DCF (FCFF), WACC, EV/EBITDA, sensibilidade e cenários",
  res:[["Premissas operacionais","Produção de minério de 332,5 Mt em 2027 e 350 Mt em 2030. Finos realizados a 89% da referência 61% Fe, custo-caixa de US$ 56/t em 2027 e US$ 52,5/t em 2031 (real). Vendas de cobre passam de 395 kt para 500 kt. Os custos unitários foram calibrados por EBITDA ÷ volume do 9M26."],
@@ -332,7 +332,7 @@ const ruler=r=>{
   const m=(v,cls,t)=>`<div class="mk ${cls}" style="left:${P(v).toFixed(2)}%">${t}<br>${brl(v)}</div>`;
   const row=(lab,pr,al,band)=>`<div class="rrow"><span class="rlab">${lab}</span><div class="track"><div class="base"></div>
   ${band?`<div class="rng" style="left:${P(r.rng[0]).toFixed(2)}%;width:${(P(r.rng[1])-P(r.rng[0])).toFixed(2)}%"></div>`:``}
-  ${m(pr,"p up","Preço")}${m(al,"a dn","Alvo")}</div></div>`;
+  ${m(pr,"p up","Preço")}${m(al,"a dn",r.mkAlvo||"Alvo")}</div></div>`;
   return `<div class="ruler"><h3>Preço e preço-alvo, em R$ por ação</h3>
   ${r.rev?row("Jul/2026",r.preco,r.alvo,true)+row("Nov/2026",r.rev.preco,r.rev.alvo,false):row(r.data.replace("dezembro","Dez"),r.preco,r.alvo,true)}
   <p class="rngl">${esc(r.rngTxt)}</p></div>`;
@@ -346,7 +346,7 @@ document.getElementById("reps").innerHTML=R.map(r=>`
       <div class="figs">
         <div><span>${esc(r.alvoLbl)}</span><strong style="color:var(--alvo)">${brl(r.alvo)}</strong></div>
         <div><span>${esc(r.precoLbl)}</span><strong>${brl(r.preco)}</strong></div>
-        <div><span>Até o alvo</span><strong>${pct(r.up)}</strong></div>
+        <div><span>${esc(r.upLbl||"Até o alvo")}</span><strong>${pct(r.up)}</strong></div>
         <div><span>Perfil</span><strong style="font-size:18px;white-space:normal">${esc(r.perfil)}</strong></div>
       </div>
       ${acessos(r.id)}
